@@ -19,6 +19,11 @@
 │   └── start.sh            # 生产环境启动脚本
 ├── src/
 │   ├── app/                # 页面路由与布局
+│   │   ├── api/chat/       # 流式对话API (RAG+知识库检索+转人工)
+│   │   │   └── route.ts    # SSE 流式接口
+│   │   ├── layout.tsx      # 全局布局
+│   │   ├── page.tsx        # AI客服聊天主页面
+│   │   └── globals.css     # 全局样式
 │   ├── components/ui/      # Shadcn UI 组件库
 │   ├── hooks/              # 自定义 Hooks
 │   ├── lib/                # 工具库
@@ -27,6 +32,31 @@
 ├── next.config.ts          # Next.js 配置
 ├── package.json            # 项目依赖管理
 └── tsconfig.json           # TypeScript 配置
+```
+
+## 核心功能
+
+### AI客服对话流程
+1. **客户咨询** → 用户输入问题
+2. **知识库检索** → 调用 KnowledgeClient.search() 搜索 customer_service_faq 数据集
+3. **RAG自动回复** → 将知识库上下文注入LLM系统提示词，流式生成回答
+4. **转人工判断** → 双重机制：
+   - 关键词检测（"人工客服"/"投诉"/"举报"等）→ 立即标记 needHuman
+   - AI自动判断 → 回答末尾加 [NEED_HUMAN] 标记
+5. **前端转人工** → 显示转接通知 + 联系方式
+
+### 集成服务
+- **LLM**: coze-coding-dev-sdk LLMClient，模型 doubao-seed-2-0-lite-260215
+- **知识库**: coze-coding-dev-sdk KnowledgeClient，数据集 customer_service_faq
+- **流式传输**: SSE 协议，后端 ReadableStream + 前端 Reader 逐字渲染
+
+### 知识库管理
+```bash
+# 添加文档
+coze-coding-ai knowledge add -d "customer_service_faq" -c "文本内容"
+
+# 搜索测试
+coze-coding-ai knowledge search -q "查询内容" -k 3
 ```
 
 - 项目文件（如 app 目录、pages 目录、components 等）默认初始化到 `src/` 目录下。
