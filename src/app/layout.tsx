@@ -4,22 +4,15 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: {
-    default: '新应用 | 扣子编程',
-    template: '%s | 扣子编程',
+    default: 'AI 智能客服',
+    template: '%s | AI 智能客服',
   },
-  description:
-    '扣子编程是一款一站式云端 Vibe Coding 开发平台。通过对话轻松构建智能体、工作流和网站，实现从创意到上线的无缝衔接。',
+  description: '专业的AI智能客服系统，随时为您解答疑问，提供贴心服务',
   keywords: [
-    '扣子编程',
-    'Coze Code',
-    'Vibe Coding',
-    'AI 编程',
-    '智能体搭建',
-    '工作流搭建',
-    '网站搭建',
-    '网站部署',
-    '全栈开发',
-    'AI 工程师',
+    'AI客服',
+    '智能客服',
+    '在线客服',
+    'AI助手',
   ],
   authors: [{ name: 'Coze Code Team', url: 'https://code.coze.cn' }],
   generator: 'Coze Code',
@@ -27,11 +20,11 @@ export const metadata: Metadata = {
   //   icon: '',
   // },
   openGraph: {
-    title: '扣子编程 | 你的 AI 工程师已就位',
+    title: 'AI 智能客服 | 随时为您服务',
     description:
-      '我正在使用扣子编程 Vibe Coding，让创意瞬间上线。告别拖拽，拥抱心流。',
+      '专业的AI智能客服系统，随时为您解答疑问',
     url: 'https://code.coze.cn',
-    siteName: '扣子编程',
+    siteName: 'AI 智能客服',
     locale: 'zh_CN',
     type: 'website',
     // images: [
