@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   useState,
   useRef,
@@ -273,12 +274,33 @@ export default function ChatPage() {
         </div>
 
         {/* Transfer to human button in header */}
-        {!transferredToHuman && (
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleTransferToHuman}
-            className="gap-1.5 rounded-lg border-[#E5E5E3] text-xs text-gray-600 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700"
+        <div className="flex items-center gap-2">
+          {!transferredToHuman && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleTransferToHuman}
+              className="gap-1.5 rounded-lg border-[#E5E5E3] text-xs text-gray-600 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700"
+            >
+              <svg
+                className="h-3.5 w-3.5"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={1.5}
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"
+                />
+              </svg>
+              转人工
+            </Button>
+          )}
+          <Link
+            href="/admin"
+            className="flex items-center gap-1.5 rounded-lg border border-[#E5E5E3] px-2.5 py-1.5 text-xs text-gray-600 transition-colors hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
           >
             <svg
               className="h-3.5 w-3.5"
@@ -290,12 +312,12 @@ export default function ChatPage() {
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"
+                d="m21.21 15.89-10-14.5a1 1 0 0 0-1.42 0l-10 14.5a1 1 0 0 0 .12 1.26l5.8 5.8a1 1 0 0 0 .7.3h3.18a1 1 0 0 0 .7-.3l5.8-5.8a1 1 0 0 0 .12-1.26Z"
               />
             </svg>
-            转人工
-          </Button>
-        )}
+            知识库
+          </Link>
+        </div>
       </header>
 
       {/* Messages Area */}
